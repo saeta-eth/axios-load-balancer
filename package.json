@@ -1,0 +1,56 @@
+{
+  "name": "axios-load-balancer",
+  "version": "0.1.0",
+  "description": "A lightweight, interceptor-based load-balancing plugin for Axios",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "bun run build:esm && bun run build:cjs && bun run build:types",
+    "build:esm": "bun build ./src/index.ts --outdir ./dist/esm --format esm --target node",
+    "build:cjs": "bun build ./src/index.ts --outdir ./dist/cjs --format cjs --target node",
+    "build:types": "tsc -p tsconfig.build.json",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "bun run clean && bun run build"
+  },
+  "keywords": [
+    "axios",
+    "load-balancer",
+    "load-balancing",
+    "round-robin",
+    "health-check",
+    "retry",
+    "interceptor"
+  ],
+  "author": "",
+  "license": "MIT",
+  "peerDependencies": {
+    "axios": ">=0.27.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "axios": "^1.7.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
