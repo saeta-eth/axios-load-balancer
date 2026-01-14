@@ -40,7 +40,15 @@
     "retry",
     "interceptor"
   ],
-  "author": "",
+  "author": "Saeta <saetaeth@proton.me>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saeta-eth/axios-load-balancer.git"
+  },
+  "homepage": "https://github.com/saeta-eth/axios-load-balancer#readme",
+  "bugs": {
+    "url": "https://github.com/saeta-eth/axios-load-balancer/issues"
+  },
   "license": "MIT",
   "peerDependencies": {
     "axios": ">=0.27.0"
